@@ -19,6 +19,28 @@ pub fn permutations_for(total: u64) -> u64
     factorial(total)
 }
 
+pub fn rule_of_product(possibilities: &[u64]) -> u64
+{
+    let mut output = possibilities[0];
+
+    for possibility_count in &possibilities[1..] {
+        output *= possibility_count;
+    }
+    output
+}
+
+pub fn rule_of_sum(exclusive_possibilities: &[u64]) -> u64
+{
+    let mut output = 0;
+
+    for exclusive_possibility_count in exclusive_possibilities.iter()
+    {
+        output += exclusive_possibility_count;
+    }
+
+    output
+}
+
 pub fn factorial(of: u64) -> u64
 {
     if of == 0 {
@@ -187,5 +209,85 @@ mod tests {
         let permutations = permutations_for(3);
 
         assert_eq!(permutations, 6);
+    }
+
+    #[test]
+    fn test_for_rule_of_product_0_0()
+    {
+        let result = rule_of_product(&vec![0, 0]);
+
+        assert_eq!(result, 0);
+    }
+
+    #[test]
+    pub fn test_for_rule_of_product_1_0()
+    {
+        let result = rule_of_product(&vec![1, 0]);
+
+        assert_eq!(result, 0);
+    }
+
+    #[test]
+    pub fn test_for_rule_of_product_1_1()
+    {
+        let result = rule_of_product(&vec![1, 1]);
+
+        assert_eq!(result, 1);
+    }
+
+    #[test]
+    pub fn test_for_rule_of_product_1_2()
+    {
+        let result = rule_of_product(&vec![1, 2]);
+
+        assert_eq!(result, 2);
+    }
+
+    #[test]
+    pub fn test_for_rule_of_product_3_2()
+    {
+        let result = rule_of_product(&vec![3, 2]);
+
+        assert_eq!(result, 6);
+    }
+
+    #[test]
+    pub fn test_for_rule_of_product_3_2_4()
+    {
+        let result = rule_of_product(&vec![3, 2, 4]);
+
+        assert_eq!(result, 24);
+    }
+
+    #[test]
+    pub fn test_for_rule_of_sum_0_0()
+    {
+        let result = rule_of_sum(&vec![0, 0]);
+
+        assert_eq!(result, 0);
+    }
+
+    #[test]
+    pub fn test_for_rule_of_sum_1_0()
+    {
+        let result = rule_of_sum(&vec![1, 0]);
+
+        assert_eq!(result, 1);
+    }
+
+    #[test]
+    pub fn test_for_rule_of_sum_3_2()
+    {
+        let result = rule_of_sum(&vec![3, 2]);
+
+        assert_eq!(result, 5);
+    }
+
+    #[test]
+    pub fn test_for_rule_of_sum_7_2()
+    {
+        let result = rule_of_sum(&vec![7, 2]);
+
+        assert_eq!(result, 9);
     }
 }
